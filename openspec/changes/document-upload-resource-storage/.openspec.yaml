@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-09
+goal: Change the upload destination to the project resources directory and
+  organize validation concerns separately.

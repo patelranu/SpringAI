@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-12-09
+goal: Provide a documented API for storing non-empty PDF/DOC uploads.
