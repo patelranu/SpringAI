@@ -40,4 +40,14 @@ public class ChatController {
                 .call()
                 .content();
     }
+
+    @GetMapping("/chat/default-advisor")
+    public String chatWithDefaultAdvisor(@RequestParam("msg") String message) {
+        return chatClient
+                .prompt()
+                .user(message)
+                .call()
+                .content();
+    }
+
 }

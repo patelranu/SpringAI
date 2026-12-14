@@ -1,8 +1,11 @@
 package com.spring.SpringBootAI.configuration;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.Arrays;
 
 @Configuration
 public class ChatClientConfig {
@@ -15,7 +18,9 @@ public class ChatClientConfig {
     @Bean
     public ChatClient ollamaChatClient(ChatClient.Builder chatClient) {
         //1. this.chatClient = chatClient.build();
+        //2. add advisors functionality to the chat client, such as logging, error handling, or other custom behaviors.
         return chatClient.
+                defaultAdvisors(new SafeGuardAdvisor(Arrays.asList("hell"))).
                 defaultSystem("""
                         You are a Java programming assistant.
                         
