@@ -2,6 +2,7 @@ package com.spring.SpringBootAI.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,7 +17,7 @@ public class ChatOptionController {
     private final int maxTokens;
 
     public ChatOptionController(
-            ChatClient chatClient,
+            @Qualifier("ollamaChatClient") ChatClient chatClient,
             @Value("${app.chat.temperature:0.0}") double temperature,
             @Value("${app.chat.max-tokens:10}") int maxTokens) {
         this.chatClient = chatClient;

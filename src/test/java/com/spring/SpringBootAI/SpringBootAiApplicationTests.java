@@ -38,6 +38,10 @@ class SpringBootAiApplicationTests {
 				.andExpect(jsonPath("$.paths['/api/files'].post.responses['201'].description")
 						.value("File uploaded successfully"))
 				.andExpect(jsonPath("$.paths['/api/chat/option'].get.parameters[0].name")
-						.value("msg"));
+						.value("msg"))
+				.andExpect(jsonPath("$.paths['/api/chat/memory'].get.parameters[0].required")
+						.value(true))
+				.andExpect(jsonPath("$.paths['/api/chat/memory'].get.parameters[1].required")
+						.value(true));
 	}
 }
