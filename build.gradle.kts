@@ -26,6 +26,7 @@ dependencies {
 	implementation("org.springframework.ai:spring-ai-starter-model-ollama")
 	implementation("org.springframework.ai:spring-ai-rag")
 	implementation("org.springframework.ai:spring-ai-starter-vector-store-qdrant")
+	implementation("org.springframework.ai:spring-ai-tika-document-reader")
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
